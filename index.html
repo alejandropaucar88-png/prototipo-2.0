@@ -1,0 +1,5000 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Sistema de Biblioteca</title>
+    <style>
+
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #111827, #1e3a8a, #0ea5e9, #22c55e);
+      margin: 0;
+      padding: 30px;
+    }
+
+    .container {
+      border: 3px solid rgba(255,255,255,0.35);
+      backdrop-filter: blur(8px);
+      max-width: 1100px;
+      margin: auto;
+      background: rgba(255,255,255,0.97);
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    h1, h2 {
+      text-align: center;
+    }
+
+    .logo {
+      text-align:center;
+      font-size:78px;
+      margin-bottom:10px;
+    }
+
+    .subtitulo{
+      text-align:center;
+      color:#1e3a8a;
+      margin-bottom:18px;
+      font-weight:bold;
+      font-size:20px;
+    }
+       input, button, select {
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      margin: 5px;
+    }
+
+    button {
+      background: #2563eb;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight:bold;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+      background:white;
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: center;
+      border-bottom: 1px solid #ddd;
+    }
+
+    th {
+      background: #2563eb;
+      color: white;
+    }
+
+    .estado-disponible {
+      background: #dcfce7;
+      color: #166534;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-weight: bold;
+    }
+
+    .estado-prestado {
+      background: #fee2e2;
+      color: #991b1b;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-weight: bold;
+    }
+
+    .estado-libro {
+      width: 100%;
+      padding: 8px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+    }
+
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="logo">📚</div>
+
+  <h1>Unidad Educativa José María Velaz</h1>
+
+  <div class="subtitulo">
+    Sistema de Biblioteca Escolar
+  </div>
+
+  <h2>📂 Categorías</h2>
+
+  <select id="filtroCategoria" onchange="renderizar()">
+
+    <option value="">Todas las categorías</option>
+    <option>Novela</option>
+    <option>Ciencia Ficción</option>
+    <option>Historia</option>
+    <option>Infantil</option>
+    <option>Educación</option>
+    <option>Fantasía</option>
+    <option>Terror</option>
+    <option>Romance</option>
+    <option>Poesía</option>
+    <option>Programación</option>
+
+  </select>
+
+  <input
+    type="text"
+    id="buscar"
+    placeholder="Buscar libro..."
+    onkeyup="renderizar()"
+  >
+
+  <input
+    type="text"
+    id="nuevoTitulo"
+    placeholder="Título del libro"
+  >
+
+  <input
+    type="text"
+    id="nuevoAutor"
+    placeholder="Autor"
+  >
+
+  <select id="nuevaCategoria">
+
+    <option value="Novela">Novela</option>
+    <option value="Ciencia Ficción">Ciencia Ficción</option>
+    <option value="Historia">Historia</option>
+    <option value="Infantil">Infantil</option>
+    <option value="Educación">Educación</option>
+    <option value="Fantasía">Fantasía</option>
+    <option value="Terror">Terror</option>
+    <option value="Romance">Romance</option>
+    <option value="Poesía">Poesía</option>
+    <option value="Programación">Programación</option>
+
+  </select>
+
+  <button onclick="agregarLibro()">
+    Agregar Libro
+  </button>
+
+  <table>
+
+    <thead>
+
+      <tr>
+        <th>Libro</th>
+        <th>Autor</th>
+        <th>Categoría</th>
+        <th>Estado</th>
+        <th>Condición</th>
+        <th>Quién lo tiene</th>
+        <th>Curso</th>
+        <th>Acción</th>
+        <th>Borrar</th>
+      </tr>
+
+    </thead>
+
+    <tbody id="tablaLibros"></tbody>
+    
+      <tr>
+
+        <td>Cuánto para niños </td>
+
+        <td>León tolstio</td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>La zerevna muere de los siete guerreros</td>
+
+        <td>A. S. Pushkin</td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>Martin fierro </td>
+
+        <td>José Hernández </td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>La isla de la voces </td>
+
+        <td>R. L. Stevenson </td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>Hiawatha </td>
+
+        <td>Henrry w. Longfellow </td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>Piter schelmihlEl hombre que perdió su sombra </td>
+
+        <td>Adelbert von chamisso </td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>Cuántos del sigo xlx</td>
+
+        <td>Varios autores </td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>Poetas románticos españoles </td>
+
+        <td>Bécquer zorrilla</td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>Cuántos del lejano oeste </td>
+
+        <td>Harté o Henry </td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>Prisionero de Zenda </td>
+
+        <td>Anthony hope</td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>Corazón débil </td>
+
+        <td>Fedor m. Dostoievski </td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>Cuentos populares rusos </td>
+
+        <td>Afanasiev</td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>Fabulas </td>
+
+        <td>León tostoy</td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>Leyenda de la antigua Grecia "Troya" </td>
+
+        <td>Mario meunier</td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>Los tigres de malacia </td>
+
+        <td>Emilio salgari </td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>Narradores norte americanos </td>
+
+        <td>Bierce, Hawthorne, James </td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>El rey del mar</td>
+
+        <td>Emilio salgari </td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>Riconete y cortadillo </td>
+
+        <td>Miguel de Cervantes </td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>El pájaro verde </td>
+
+        <td>Juan baldera </td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>El emperador sigueya </td>
+
+        <td>Wilhelm hauff</td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>El buscador de pistas </td>
+
+        <td>Fenimore cooper </td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>El elefante blanco robado </td>
+
+        <td>Marctwain </td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>Los hermanos corsos</td>
+
+        <td>Alexandre duñes </td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>La antigua saga de judrum </td>
+
+        <td>Wil vespo </td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>Durosvky , el bandido ruso </td>
+
+        <td>Ap. S. Putshkin </td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>Colmillo blanco </td>
+
+        <td>Jack londor </td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>Canción de navidad </td>
+
+        <td>Charle dikens</td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>Benito sereno </td>
+
+        <td>Ernan Melville </td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>Enoch arden </td>
+
+        <td>Alfred Tennyson </td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>El amigo frditz </td>
+
+        <td>Erckman-chatriam </td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>La aventura de Tom Sawyer , i</td>
+
+        <td>Marck Twain </td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>Las aventuras de Tom Sawyer (2)</td>
+
+        <td>Mark Twain </td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>Cuentos de misterio </td>
+
+        <td>Edgar Allan por </td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>Leyendas de la Alhambra</td>
+
+        <td>Washington Irving </td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>Cartas de mi molino </td>
+
+        <td>Alphonse daudet</td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>De glasgow a charleston </td>
+
+        <td>Julio verne </td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>Ashia </td>
+
+        <td>Ivan Sergei tugeneu </td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>El pequeño lord </td>
+
+        <td>Franses hodgson burnett</td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>El camino de varennes </td>
+
+        <td>Alejandro burnes </td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>Santiago Ramón y Cajal </td>
+
+        <td>Enrique Molina campos </td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>Aventuras de Arturo gordon pym</td>
+
+        <td>Edgar Allan peo </td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>Tradiciones y leyendas españoles </td>
+
+        <td>Lucian grasia del real </td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>Michael kohlaas </td>
+
+        <td>Heinrich von kleist </td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>Recuerdos y viajes </td>
+
+        <td>Antonio Machala </td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>Tartarin de tarascon </td>
+
+        <td>Alfonso daudet</td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>La gritanilla </td>
+
+        <td>Miguel de Cervantes </td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>La leyenda de san Julián </td>
+
+        <td>Gustave flaubert</td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>Las cavernas del terror </td>
+
+        <td>Rose estés </td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>La rebelión de los enanos </td>
+
+        <td>Rose este </td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>Los niños del Brasil </td>
+
+        <td>Ira levin</td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>El beso de Judas </td>
+
+        <td>Victoria holt </td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>Hijos de papá </td>
+
+        <td>Fernando vizcaíno casas </td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>Buenos días , tristeza </td>
+
+        <td>Françose sagal </td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>El Gatopardo </td>
+
+        <td>Guiseppe tomasidi Lampedusa</td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>Flamingo Road </td>
+
+        <td>Robert Wilder </td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>Fuista</td>
+
+        <td>Ernest Hemingway </td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>El secuestro de miss blandish </td>
+
+        <td>James halder cheis </td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>Poesía ecuatoriana del sigo xx</td>
+
+        <td>Ismael Pérez Pazmiño </td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>Romansero del guallas </td>
+
+        <td>Alejandro Velazco mejia </td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>Poemas de hugo maña </td>
+
+        <td>Hugo maña </td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>Poemas de la guerra </td>
+
+        <td>Carlos Lasso cueva </td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>Madruga antología poética </td>
+
+        <td>Cristobal garse larea </td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>Poesía ecuatoriana xx </td>
+
+        <td>Ismael Pérez pasmiño </td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>Ensayos ecuatorianos</td>
+
+        <td>Remigio crespo toral</td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>Nuestro pan </td>
+
+        <td>Enrique Gilbert </td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>La hoguera bárbara </td>
+
+        <td>Alfredo pareja discasenco </td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>Biografías y semblases </td>
+
+        <td>Manuel j calle </td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>Capitulos que se olvidaron a Cervantes </td>
+
+        <td>Juan Montalvo </td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>Obras escondidas </td>
+
+        <td>Frai vicente Solano </td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>Obras escondidas tomo 2 </td>
+
+        <td>Fray Vicente Solano </td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>Obras escondidas </td>
+
+        <td>Pablo palacios </td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>Los animales puros </td>
+
+        <td>Pedro Jorge vera </td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>Las pequeñas escrituras primer tomo </td>
+
+        <td>Alfredo pareja discasenco </td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>Cuento ecuatoriano contemporáneo </td>
+
+        <td>Hernan Rodríguez Castelo </td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>Argonautas de la salva " segundo tomo "</td>
+
+        <td>Leopoldo beniesa </td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>Exodo de yangana </td>
+
+        <td>Rojas </td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>Pacha Villamar </td>
+
+        <td>Roberto Andrade </td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>Para matar el gusano </td>
+
+        <td>Bustamante </td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      
+
+      <tr>
+
+        <td>Artículos de costumbres </td>
+
+        <td>José modesto Espinoza </td>
+
+        <td>Infantil</td>
+
+        <td>
+
+          <span class="estado-disponible">
+
+            📗 Disponible
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select class="estado-libro">
+
+            <option selected="">Nuevo</option>
+
+            <option>Usado</option>
+
+            <option>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>-</td>
+
+        <td>-</td>
+
+        <td>
+
+          <button>
+              Prestar
+            </button>
+
+        </td>
+
+        <td>
+
+          <button>
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      </tbody>
+
+  </table>
+
+  <h2>📋 Historial</h2>
+
+  <button>
+    Borrar Historial
+  </button>
+
+  <table>
+
+    <thead>
+
+      <tr>
+        <th>Libro</th>
+        <th>Persona</th>
+        <th>Curso</th>
+        <th>Estado</th>
+        <th>Fecha</th>
+      </tr>
+
+    </thead>
+
+    <tbody id="tablaHistorial"></tbody>
+
+  </table>
+
+</div>
+
+
+
+
+  <h2>📋 Historial</h2>
+
+  <button onclick="borrarHistorial()">
+    Borrar Historial
+  </button>
+
+  <table>
+
+    <thead>
+
+      <tr>
+        <th>Libro</th>
+        <th>Persona</th>
+        <th>Curso</th>
+        <th>Estado</th>
+        <th>Fecha</th>
+      </tr>
+
+    </thead>
+
+    <tbody id="tablaHistorial"></tbody>
+
+  </table>
+
+</div>
+
+<script>
+
+let libros = JSON.parse(localStorage.getItem('libros')) || [];
+
+let historial =
+JSON.parse(localStorage.getItem('historial')) || [];
+
+function guardarDatos(){
+
+  localStorage.setItem(
+    'libros',
+    JSON.stringify(libros)
+  );
+
+  localStorage.setItem(
+    'historial',
+    JSON.stringify(historial)
+  );
+}
+
+function cambiarCondicion(i, valor){
+
+  libros[i].condicion = valor;
+
+  guardarDatos();
+
+  renderizar();
+}
+
+function renderizar(){
+
+  let texto =
+  document.getElementById('buscar')
+  .value
+  .toLowerCase();
+
+  let categoriaFiltro =
+  document.getElementById('filtroCategoria')
+  .value;
+
+  let html = '';
+
+  libros.forEach((libro, i) => {
+
+    if(
+
+      (
+        libro.titulo.toLowerCase().includes(texto)
+        ||
+        libro.autor.toLowerCase().includes(texto)
+      )
+
+      &&
+
+      (
+        categoriaFiltro === ''
+        ||
+        libro.categoria === categoriaFiltro
+      )
+
+    ){
+
+      html += `
+
+      <tr>
+
+        <td>${libro.titulo}</td>
+
+        <td>${libro.autor}</td>
+
+        <td>${libro.categoria}</td>
+
+        <td>
+
+          <span class="${
+            libro.estado === 'Disponible'
+            ? 'estado-disponible'
+            : 'estado-prestado'
+          }">
+
+            ${
+              libro.estado === 'Disponible'
+              ? '📗 Disponible'
+              : '📕 Prestado'
+            }
+
+          </span>
+
+        </td>
+
+        <td>
+
+          <select
+            class="estado-libro"
+            onchange="cambiarCondicion(${i}, this.value)"
+          >
+
+            <option ${
+              libro.condicion == 'Nuevo'
+              ? 'selected'
+              : ''
+            }>Nuevo</option>
+
+            <option ${
+              libro.condicion == 'Usado'
+              ? 'selected'
+              : ''
+            }>Usado</option>
+
+            <option ${
+              libro.condicion == 'Dañado'
+              ? 'selected'
+              : ''
+            }>Dañado</option>
+
+          </select>
+
+        </td>
+
+        <td>${libro.persona || '-'}</td>
+
+        <td>${libro.curso || '-'}</td>
+
+        <td>
+
+          ${
+            libro.estado === 'Disponible'
+
+            ?
+
+            `<button onclick="prestar(${i})">
+              Prestar
+            </button>`
+
+            :
+
+            `<button onclick="devolver(${i})">
+              Devolver
+            </button>`
+          }
+
+        </td>
+
+        <td>
+
+          <button onclick="eliminarLibro(${i})">
+            Borrar
+          </button>
+
+        </td>
+
+      </tr>
+
+      `;
+    }
+  });
+
+  document.getElementById('tablaLibros')
+  .innerHTML = html;
+
+  let historialHTML = '';
+
+  historial.slice().reverse().forEach(item => {
+
+    historialHTML += `
+
+    <tr>
+
+      <td>${item.libro}</td>
+
+      <td>${item.persona}</td>
+
+      <td>${item.curso}</td>
+
+      <td>${item.estado}</td>
+
+      <td>${item.fecha}</td>
+
+    </tr>
+    
+    `;
+  });
+
+  document.getElementById('tablaHistorial')
+  .innerHTML = historialHTML;
+}
+
+function prestar(i){
+
+  let nombre =
+  prompt('¿Quién se lleva el libro?');
+
+  if(!nombre) return;
+
+  let curso =
+  prompt('¿Qué curso es?');
+
+  if(!curso) return;
+
+  libros[i].estado = 'Prestado';
+
+  libros[i].persona = nombre;
+
+  libros[i].curso = curso;
+
+  historial.push({
+
+    libro: libros[i].titulo,
+
+    persona: nombre,
+
+    curso: curso,
+
+    estado: 'Prestado',
+
+    fecha: new Date().toLocaleString()
+
+  });
+
+  guardarDatos();
+
+  renderizar();
+}
+
+function devolver(i){
+
+  historial.push({
+
+    libro: libros[i].titulo,
+
+    persona: libros[i].persona,
+
+    curso: libros[i].curso,
+
+    estado: 'Devuelto',
+
+    fecha: new Date().toLocaleString()
+
+  });
+
+  libros[i].estado = 'Disponible';
+
+  libros[i].persona = '';
+
+  libros[i].curso = '';
+
+  guardarDatos();
+
+  renderizar();
+}
+
+function agregarLibro(){
+
+  let titulo =
+  document.getElementById('nuevoTitulo').value;
+
+  let autor =
+  document.getElementById('nuevoAutor').value;
+
+  let categoria =
+  document.getElementById('nuevaCategoria').value;
+
+  if(!titulo || !autor){
+
+    alert('Completa todos los campos');
+
+    return;
+  }
+
+  libros.push({
+
+    titulo: titulo,
+
+    autor: autor,
+
+    categoria: categoria,
+
+    estado: 'Disponible',
+
+    condicion: 'Nuevo',
+
+    persona: '',
+
+    curso: ''
+
+  });
+
+  document.getElementById('nuevoTitulo').value = '';
+
+  document.getElementById('nuevoAutor').value = '';
+
+  guardarDatos();
+
+  renderizar();
+}
+
+function eliminarLibro(i){
+
+  if(confirm('¿Seguro que deseas borrar este libro?')){
+
+    libros.splice(i, 1);
+
+    guardarDatos();
+
+    renderizar();
+  }
+}
+
+function borrarHistorial(){
+
+  if(confirm('¿Seguro que deseas borrar el historial?')){
+
+    historial = [];
+
+    guardarDatos();
+
+    renderizar();
+  }
+}
+
+guardarDatos();
+
+renderizar();
+
+</script>
+
+</body>
+</html>
